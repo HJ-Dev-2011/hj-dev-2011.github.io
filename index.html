@@ -1,59 +1,569 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آرشیو</title>
-  <script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{vaz:["Vazirmatn","sans-serif"]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><script src="https://unpkg.com/lucide@latest"></script><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Vazirmatn,sans-serif;background:#f4f4f6;color:#111;transition:.3s}.dark body{background:#050505;color:#fff}.glass{background:#fffffff2;backdrop-filter:blur(25px);border:1px solid #0000000d}.dark .glass{background:#111111ed;border-color:#ffffff12}.grad{background:linear-gradient(135deg,#050505,#777);-webkit-background-clip:text;background-clip:text;color:transparent}.dark .grad{background:linear-gradient(135deg,#fff,#777);-webkit-background-clip:text;background-clip:text;color:transparent}.card{transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 25px 70px #00000018}.dark .card:hover{box-shadow:0 25px 70px #00000070}.modal{animation:m .25s ease both}@keyframes m{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}@keyframes f{50%{transform:translateY(-10px)}}.float{animation:f 5s ease-in-out infinite}button{transition:.2s}button:active{transform:scale(.96)}input,select{font-family:inherit}::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:#777;border-radius:99px}.ltr{direction:ltr;text-align:left}.thumb img,.thumb video{width:100%;height:100%;object-fit:contain;background:#080808}.native-video{direction:ltr;width:100%;max-width:1100px;max-height:78vh;background:#000;border-radius:30px;display:block;object-fit:contain}.native-video:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;border-radius:0!important;object-fit:contain;background:#000}.native-video::-webkit-media-controls-panel{direction:ltr}.native-video::-webkit-media-controls-timeline{direction:ltr}.native-video::-webkit-media-controls-volume-slider{direction:ltr}.audio{direction:ltr;width:100%}</style></head><body>
-<header id="header" class="fixed top-0 inset-x-0 z-40"><div class="max-w-6xl mx-auto px-4 py-4"><div class="glass rounded-full px-5 py-3.5 flex items-center justify-between shadow-xl"><button onclick="home()" class="font-black text-xl">آرشیو</button><div class="flex gap-2 items-center"><button onclick="theme()" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="sun" class="dark:hidden"></i><i data-lucide="moon" class="hidden dark:block"></i></button><button onclick="openLogin()" class="px-5 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold">ورود</button></div></div></div></header>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{vaz:["Vazirmatn","sans-serif"]}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Vazirmatn,sans-serif;background:#f4f4f6;color:#111;transition:.3s}.dark body{background:#050505;color:#fff}
+  [v-cloak]{display:none}
+  .glass{background:#fffffff2;backdrop-filter:blur(25px);border:1px solid #0000000d}.dark .glass{background:#111111ed;border-color:#ffffff12}
+  .grad{background:linear-gradient(135deg,#050505,#777);-webkit-background-clip:text;background-clip:text;color:transparent}.dark .grad{background:linear-gradient(135deg,#fff,#777);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card{transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 25px 70px #00000018}.dark .card:hover{box-shadow:0 25px 70px #00000070}
+  .modal{animation:m .25s ease both}@keyframes m{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes f{50%{transform:translateY(-10px)}}.float{animation:f 5s ease-in-out infinite}
+  button{transition:.2s}button:active{transform:scale(.96)}input,select{font-family:inherit}
+  ::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:#777;border-radius:99px}
+  .ltr{direction:ltr;text-align:left}.thumb img,.thumb video{width:100%;height:100%;object-fit:contain;background:#080808}
+  .native-video{direction:ltr;width:100%;max-width:1100px;max-height:78vh;background:#000;border-radius:30px;display:block;object-fit:contain}
+  .native-video:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;border-radius:0!important;object-fit:contain;background:#000}
+  .native-video::-webkit-media-controls-panel{direction:ltr}.native-video::-webkit-media-controls-timeline{direction:ltr}.native-video::-webkit-media-controls-volume-slider{direction:ltr}
+  .audio{direction:ltr;width:100%}
+  .fade-enter-active,.fade-leave-active{transition:opacity .3s}.fade-enter-from,.fade-leave-to{opacity:0}
+  .scale-enter-active,.scale-leave-active{transition:all .25s}.scale-enter-from,.scale-leave-to{opacity:0;transform:scale(.95)}
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <!-- Header -->
+  <header v-if="!isApp" class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="glass rounded-full px-5 py-3.5 flex items-center justify-between shadow-xl">
+        <button @click="home" class="flex items-center gap-3 font-black text-xl">
+          <span class="w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </span>
+          آرشیو
+        </button>
+        <div class="flex gap-2 items-center">
+          <button @click="toggleTheme" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+            <i data-lucide="sun" class="dark:hidden"></i><i data-lucide="moon" class="hidden dark:block"></i>
+          </button>
+          <button @click="openLogin" class="px-5 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold">ورود</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<main id="homePage"><section class="min-h-screen flex items-center justify-center px-5 pt-24"><div class="w-full max-w-4xl text-center"><div class="float w-28 h-28 mx-auto mb-8 flex items-center justify-center" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"><svg width="112" height="112" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><line x1="25" y1="105" x2="95" y2="25" stroke="#D7CCC8" stroke-width="10" stroke-linecap="round"/><line x1="95" y1="105" x2="25" y2="25" stroke="#D7CCC8" stroke-width="10" stroke-linecap="round"/><circle cx="25" cy="105" r="7" fill="#D7CCC8"/><circle cx="95" cy="25" r="7" fill="#D7CCC8"/><circle cx="95" cy="105" r="7" fill="#D7CCC8"/><circle cx="25" cy="25" r="7" fill="#D7CCC8"/><path d="M60,10 C80,10 98,25 98,45 C98,55 92,63 82,70 C80,73 75,78 75,85 C75,92 70,98 60,98 C50,98 45,92 45,85 C45,78 40,73 38,70 C28,63 22,55 22,45 C22,25 40,10 60,10 Z" fill="white" stroke="#333333" stroke-width="3"/><path d="M38,48 Q45,40 52,48" fill="none" stroke="#333333" stroke-width="4" stroke-linecap="round"/><path d="M68,48 Q75,40 82,48" fill="none" stroke="#333333" stroke-width="4" stroke-linecap="round"/><polygon points="57,55 63,55 60,63" fill="#333333"/><path d="M40,75 Q60,65 80,75 Q60,95 40,75 Z" fill="#5D2E2E" stroke="#333333" stroke-width="2"/><path d="M45,73.5 L45,81.5 M52,70.5 L52,78.5 M60,65 L60,73 M68,70.5 L68,78.5 M75,73.5 L75,81.5" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M60,10 L58,20 L61,25 L57,32" fill="none" stroke="#B0BEC5" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/5 dark:bg-white/10 text-sm text-gray-500 dark:text-gray-300 mb-6"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>فضای شخصی</div><h1 class="text-6xl sm:text-8xl font-black tracking-tight"><span class="grad">آرشیو</span></h1><p class="mt-7 max-w-2xl mx-auto text-gray-500 dark:text-gray-400 text-base sm:text-lg leading-9">فضایی شخصی، سریع و مدرن برای دسترسی به فایل‌های شما.</p><button onclick="openLogin()" class="mt-10 px-9 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold shadow-2xl hover:-translate-y-1">ورود به آرشیو</button><div class="grid grid-cols-3 gap-3 max-w-xl mx-auto mt-16"><div class="glass rounded-[30px] p-5"><i data-lucide="shield-check" class="mx-auto mb-3"></i><span class="text-xs sm:text-sm">خصوصی</span></div><div class="glass rounded-[30px] p-5"><i data-lucide="zap" class="mx-auto mb-3"></i><span class="text-xs sm:text-sm">سریع</span></div><div class="glass rounded-[30px] p-5"><i data-lucide="archive" class="mx-auto mb-3"></i><span class="text-xs sm:text-sm">آرشیو</span></div></div></div></section></main>
+  <!-- Home Page -->
+  <main v-if="!isApp" class="min-h-screen flex items-center justify-center px-5 pt-24">
+    <section class="w-full max-w-4xl text-center">
+      <div class="float w-28 h-28 mx-auto mb-8 rounded-[38px] bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shadow-2xl">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </div>
+      <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/5 dark:bg-white/10 text-sm text-gray-500 dark:text-gray-300 mb-6">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>فضای شخصی
+      </div>
+      <h1 class="text-6xl sm:text-8xl font-black tracking-tight"><span class="grad">آرشیو</span></h1>
+      <p class="mt-7 max-w-2xl mx-auto text-gray-500 dark:text-gray-400 text-base sm:text-lg leading-9">فضایی شخصی، سریع و مدرن برای دسترسی به فایل‌های شما.</p>
+      <button @click="openLogin" class="mt-10 px-9 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold shadow-2xl hover:-translate-y-1">ورود به آرشیو</button>
+      <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto mt-16">
+        <div class="glass rounded-[30px] p-5"><i data-lucide="shield-check" class="mx-auto mb-3"></i><span class="text-xs sm:text-sm">خصوصی</span></div>
+        <div class="glass rounded-[30px] p-5"><i data-lucide="zap" class="mx-auto mb-3"></i><span class="text-xs sm:text-sm">سریع</span></div>
+        <div class="glass rounded-[30px] p-5"><i data-lucide="archive" class="mx-auto mb-3"></i><span class="text-xs sm:text-sm">آرشیو</span></div>
+      </div>
+    </section>
+  </main>
 
-<section id="login" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/70 backdrop-blur-xl"><div class="glass w-full max-w-md rounded-[38px] p-8 shadow-2xl modal"><div class="flex items-center justify-between mb-7"><h2 class="text-3xl font-black">ورود</h2><button onclick="hide('login')" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="x"></i></button></div><p class="text-sm text-gray-500 mb-5">رمز عبور را وارد کنید.</p><div class="relative"><i data-lucide="lock-keyhole" class="absolute right-4 top-1/2 -translate-y-1/2 w-5 text-gray-400"></i><input id="pass" type="password" placeholder="رمز عبور" autocomplete="off" class="w-full py-4 pr-12 pl-4 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none"></div><div id="err" class="text-red-500 text-sm min-h-7 mt-3"></div><button onclick="enter()" class="w-full py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-black">ورود</button><button onclick="openForgot()" class="w-full mt-3 py-3 rounded-full text-sm text-gray-500 hover:bg-black/5 dark:hover:bg-white/5">فراموشی رمز عبور</button></div></section>
+  <!-- App Section -->
+  <section v-if="isApp" class="min-h-screen pt-24 pb-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-wrap gap-4 items-center justify-between mb-8">
+        <div>
+          <h1 class="text-4xl font-black flex items-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+            </span>
+            آرشیو
+          </h1>
+          <p class="text-sm text-gray-500 mt-2">{{ filteredFiles.length }} فایل • مجموع حجم: {{ totalSizeText }}</p>
+        </div>
+        <div class="flex gap-2">
+          <button @click="toggleTheme" class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+            <i data-lucide="sun" class="dark:hidden"></i><i data-lucide="moon" class="hidden dark:block"></i>
+          </button>
+          <button @click="logout" class="px-5 py-3 rounded-full bg-red-500/10 text-red-500 font-bold">خروج</button>
+        </div>
+      </div>
 
-<section id="forgot" class="fixed inset-0 z-[70] hidden items-center justify-center p-5 bg-black/75 backdrop-blur-xl"><div class="glass w-full max-w-md rounded-[38px] p-8 shadow-2xl modal"><div class="flex items-center justify-between mb-7"><h2 class="text-3xl font-black">فراموشی رمز</h2><button onclick="hide('forgot')" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="x"></i></button></div><p class="text-sm text-gray-500 mb-5">نام و نام خانوادگی را وارد کنید.</p><input id="fname" placeholder="نام" autocomplete="off" class="w-full p-4 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none mb-3"><input id="lname" placeholder="نام خانوادگی" autocomplete="off" class="w-full p-4 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none"><div id="ferr" class="text-red-500 text-sm min-h-7 mt-3"></div><button onclick="recover()" class="w-full py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-black">بازیابی رمز</button></div></section>
+      <!-- Upload Zone -->
+      <div class="glass rounded-[38px] p-7 mb-8" @dragover.prevent @drop.prevent="handleDrop">
+        <div class="text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mb-5">
+            <i data-lucide="cloud-upload" class="w-9 h-9"></i>
+          </div>
+          <h2 class="text-2xl font-black">افزودن فایل</h2>
+          <p class="text-sm text-gray-500 mt-2 mb-6">فایل‌ها را اینجا رها کنید یا انتخاب کنید.</p>
+          <label class="inline-flex items-center gap-2 cursor-pointer px-7 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold shadow-lg hover:-translate-y-1">
+            <i data-lucide="plus"></i>انتخاب فایل
+            <input type="file" multiple hidden @change="uploadFiles">
+          </label>
+          <div class="text-sm text-gray-500 mt-4 min-h-5">{{ uploadStatus }}</div>
+        </div>
+      </div>
 
-<section id="recovery" class="fixed inset-0 z-[80] hidden items-center justify-center p-5 bg-black/80 backdrop-blur-xl"><div class="glass w-full max-w-md rounded-[38px] p-8 text-center shadow-2xl modal"><button onclick="hide('recovery')" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center mr-auto"><i data-lucide="x"></i></button><div class="w-20 h-20 mx-auto rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mb-6"><i data-lucide="key-round" class="w-8 h-8"></i></div><h2 class="text-2xl font-black">رمز عبور شما</h2><div id="recovered" class="ltr mt-6 p-5 rounded-full bg-black/5 dark:bg-white/10 text-2xl font-black"></div><button onclick="hide('recovery');openLogin()" class="w-full mt-5 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold">بازگشت به ورود</button></div></section>
+      <!-- Search & Filter & Sort -->
+      <div class="glass rounded-[38px] p-7 mb-8">
+        <div class="flex flex-col sm:flex-row gap-4">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input v-model="searchQuery" placeholder="جستجوی فایل..." class="w-full py-4 pr-12 pl-5 rounded-full bg-black/5 dark:bg-white/5 outline-none">
+          </div>
+          <select v-model="filterType" class="rounded-full bg-black/5 dark:bg-white/5 px-6 py-4 outline-none">
+            <option value="all">همه فایل‌ها</option>
+            <option value="video">ویدئو</option>
+            <option value="image">تصویر</option>
+            <option value="audio">صوت</option>
+            <option value="text">متن و کد</option>
+            <option value="pdf">PDF</option>
+            <option value="other">سایر</option>
+          </select>
+          <select v-model="sortBy" class="rounded-full bg-black/5 dark:bg-white/5 px-6 py-4 outline-none">
+            <option value="date">جدیدترین</option>
+            <option value="name">نام</option>
+            <option value="size">حجم</option>
+          </select>
+        </div>
+      </div>
 
-<section id="app" class="hidden min-h-screen pt-5 pb-20"><div class="max-w-6xl mx-auto px-5"><div class="flex flex-wrap gap-4 items-center justify-between mb-8"><div><h1 class="text-4xl font-black">آرشیو</h1><p id="count" class="text-sm text-gray-500 mt-2"></p></div><div class="flex gap-2"><button onclick="theme()" class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="sun" class="dark:hidden"></i><i data-lucide="moon" class="hidden dark:block"></i></button><button onclick="logout()" class="px-5 py-3 rounded-full bg-red-500/10 text-red-500 font-bold">خروج</button></div></div>
+      <!-- Files Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-for="file in filteredFiles" :key="file.id" class="glass rounded-[34px] p-4 card">
+          <div class="thumb preview h-44 rounded-[30px] flex items-center justify-center overflow-hidden">
+            <img v-if="file.kind === 'image'" :src="file.url" :alt="file.name" @load="getImageInfo($event, file)">
+            <video v-else-if="file.kind === 'video'" :src="file.url" preload="metadata" muted></video>
+            <div v-else-if="file.kind === 'audio'" class="text-center text-white">
+              <i data-lucide="music-2" class="w-12 h-12 mx-auto mb-2"></i>
+              <span class="text-xs opacity-60">فایل صوتی</span>
+            </div>
+            <div v-else class="text-center text-white">
+              <i :data-lucide="getFileIcon(file.kind)" class="w-12 h-12 mx-auto mb-2"></i>
+              <span class="text-xs opacity-60">{{ file.type || 'فایل' }}</span>
+            </div>
+          </div>
+          <div class="font-bold truncate mt-4">{{ file.name }}</div>
+          <div class="meta text-xs text-gray-500 mt-2 mb-4">{{ formatSize(file.size) }} • {{ file.type || 'نوع نامشخص' }}</div>
+          <div class="flex gap-2">
+            <button @click="viewFile(file)" class="flex-1 py-3.5 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold">مشاهده</button>
+            <button @click="downloadFile(file)" class="w-12 h-12 shrink-0 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+              <i data-lucide="download"></i>
+            </button>
+            <button @click="askDelete(file)" class="w-12 h-12 shrink-0 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+        </div>
+        <div v-if="filteredFiles.length === 0" class="col-span-full text-center py-24 text-gray-500">
+          <i data-lucide="folder-open" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+          <p>فایلی پیدا نشد.</p>
+        </div>
+      </div>
 
-<div class="glass rounded-[38px] p-7 mb-8"><div class="text-center"><div class="w-20 h-20 mx-auto rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mb-5"><i data-lucide="cloud-upload" class="w-9 h-9"></i></div><h2 class="text-2xl font-black">افزودن فایل</h2><p class="text-sm text-gray-500 mt-2 mb-6">هر نوع فایل را به آرشیو اضافه کنید.</p><label class="inline-flex items-center gap-2 cursor-pointer px-7 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold shadow-lg hover:-translate-y-1"><i data-lucide="plus"></i>انتخاب فایل<input id="upload" type="file" multiple hidden></label><div id="uploadStatus" class="text-sm text-gray-500 mt-4 min-h-5"></div></div></div>
+      <!-- Private Links -->
+      <div class="mt-16">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black">لینک‌های خصوصی</h2>
+          <p class="text-sm text-gray-500 mt-2">لینک‌های تعریف‌شده در کد.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a v-for="link in privateLinks" :key="link[1]" :href="link[1]" target="_blank" rel="noopener noreferrer" class="glass rounded-full p-4 flex items-center gap-3 card">
+            <span class="w-11 h-11 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center">
+              <i data-lucide="link" class="w-4"></i>
+            </span>
+            <span class="font-bold truncate">{{ link[0] }}</span>
+            <i data-lucide="external-link" class="mr-auto w-4 opacity-40"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="glass rounded-[38px] p-7 mb-8"><div class="flex flex-col sm:flex-row gap-4"><div class="relative flex-1"><i data-lucide="search" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400"></i><input id="search" placeholder="جستجوی فایل..." class="w-full py-4 pr-12 pl-5 rounded-full bg-black/5 dark:bg-white/5 outline-none"></div><select id="filter" class="rounded-full bg-black/5 dark:bg-white/5 px-6 py-4 outline-none"><option value="all">همه فایل‌ها</option><option value="video">ویدئو</option><option value="image">تصویر</option><option value="audio">صوت</option><option value="text">متن و کد</option><option value="pdf">PDF</option><option value="other">سایر</option></select></div></div>
+  <!-- Login Modal -->
+  <transition name="fade">
+  <div v-if="showLogin" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/70 backdrop-blur-xl">
+    <div class="glass w-full max-w-md rounded-[38px] p-8 shadow-2xl modal">
+      <div class="flex items-center justify-between mb-7">
+        <h2 class="text-3xl font-black">ورود</h2>
+        <button @click="showLogin=false" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="x"></i></button>
+      </div>
+      <p class="text-sm text-gray-500 mb-5">رمز عبور را وارد کنید.</p>
+      <div class="relative">
+        <i data-lucide="lock-keyhole" class="absolute right-4 top-1/2 -translate-y-1/2 w-5 text-gray-400"></i>
+        <input v-model="password" type="password" placeholder="رمز عبور" autocomplete="off" class="w-full py-4 pr-12 pl-4 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none" @keyup.enter="enter">
+      </div>
+      <div class="text-red-500 text-sm min-h-7 mt-3">{{ loginError }}</div>
+      <button @click="enter" class="w-full py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-black">ورود</button>
+      <button @click="showLogin=false;showForgot=true" class="w-full mt-3 py-3 rounded-full text-sm text-gray-500 hover:bg-black/5 dark:hover:bg-white/5">فراموشی رمز عبور</button>
+    </div>
+  </div>
+  </transition>
 
-<div id="files" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div><div class="mt-16"><div class="mb-6"><h2 class="text-2xl font-black">لینک‌های خصوصی</h2><p class="text-sm text-gray-500 mt-2">لینک‌های تعریف‌شده در کد.</p></div><div id="privateLinks" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div></div></div></section>
+  <!-- Forgot Modal -->
+  <transition name="fade">
+  <div v-if="showForgot" class="fixed inset-0 z-[70] flex items-center justify-center p-5 bg-black/75 backdrop-blur-xl">
+    <div class="glass w-full max-w-md rounded-[38px] p-8 shadow-2xl modal">
+      <div class="flex items-center justify-between mb-7">
+        <h2 class="text-3xl font-black">فراموشی رمز</h2>
+        <button @click="showForgot=false" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="x"></i></button>
+      </div>
+      <p class="text-sm text-gray-500 mb-5">نام و نام خانوادگی را وارد کنید.</p>
+      <input v-model="fname" placeholder="نام" autocomplete="off" class="w-full p-4 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none mb-3">
+      <input v-model="lname" placeholder="نام خانوادگی" autocomplete="off" class="w-full p-4 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none">
+      <div class="text-red-500 text-sm min-h-7 mt-3">{{ forgotError }}</div>
+      <button @click="recover" class="w-full py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-black">بازیابی رمز</button>
+    </div>
+  </div>
+  </transition>
 
-<div id="viewer" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-6 bg-black/95 backdrop-blur-md"><div class="w-full max-w-7xl max-h-[96vh] bg-[#101010] rounded-[38px] overflow-hidden text-white modal"><div class="p-4 sm:p-5 flex items-center justify-between border-b border-white/10 gap-3"><div class="min-w-0"><div id="viewName" class="font-bold truncate"></div><div id="viewMeta" class="text-xs text-white/45 mt-1"></div></div><button onclick="closeViewer()" class="w-11 h-11 shrink-0 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="x"></i></button></div><div id="viewBody" class="p-3 sm:p-5 max-h-[88vh] overflow-auto"></div></div></div><div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-black text-white dark:bg-white dark:text-black px-6 py-3.5 rounded-full shadow-2xl text-sm"></div>
+  <!-- Recovery Modal -->
+  <transition name="fade">
+  <div v-if="showRecovery" class="fixed inset-0 z-[80] flex items-center justify-center p-5 bg-black/80 backdrop-blur-xl">
+    <div class="glass w-full max-w-md rounded-[38px] p-8 text-center shadow-2xl modal">
+      <button @click="showRecovery=false" class="w-11 h-11 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center mr-auto"><i data-lucide="x"></i></button>
+      <div class="w-20 h-20 mx-auto rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mb-6"><i data-lucide="key-round" class="w-8 h-8"></i></div>
+      <h2 class="text-2xl font-black">رمز عبور شما</h2>
+      <div class="ltr mt-6 p-5 rounded-full bg-black/5 dark:bg-white/10 text-2xl font-black">{{ recoveredPassword }}</div>
+      <button @click="showRecovery=false;showLogin=true" class="w-full mt-5 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold">بازگشت به ورود</button>
+    </div>
+  </div>
+  </transition>
+
+  <!-- Viewer Modal -->
+  <transition name="scale">
+  <div v-if="viewer.show" class="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-black/95 backdrop-blur-md">
+    <div class="w-full max-w-7xl max-h-[96vh] bg-[#101010] rounded-[38px] overflow-hidden text-white modal">
+      <div class="p-4 sm:p-5 flex items-center justify-between border-b border-white/10 gap-3">
+        <div class="min-w-0">
+          <div class="font-bold truncate">{{ viewer.file?.name }}</div>
+          <div class="text-xs text-white/45 mt-1">{{ formatSize(viewer.file?.size) }} • {{ viewer.file?.type || 'نوع نامشخص' }} <span v-if="viewer.file?.kind === 'image'"> • {{ imageMeta }}</span></div>
+        </div>
+        <button @click="closeViewer" class="w-11 h-11 shrink-0 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="x"></i></button>
+      </div>
+      <div class="p-3 sm:p-5 max-h-[88vh] overflow-auto">
+        <!-- Image -->
+        <div v-if="viewer.file?.kind === 'image'" class="flex justify-center">
+          <img :src="viewer.file.url" class="max-w-full max-h-[78vh] object-contain rounded-[30px]" alt="" @load="onImageLoad">
+        </div>
+        <!-- Video -->
+        <div v-else-if="viewer.file?.kind === 'video'" class="w-full flex justify-center items-center" style="direction:ltr">
+          <video :src="viewer.file.url" controls playsinline preload="metadata" class="native-video" @loadedmetadata="onVideoMeta" @dblclick="toggleFullscreen"></video>
+        </div>
+        <div v-else-if="viewer.file?.kind === 'video'" class="flex flex-wrap justify-center gap-2 mt-4 text-xs text-white/60">
+          <span class="px-4 py-2 rounded-full bg-white/10">{{ videoMeta.width }}×{{ videoMeta.height }}</span>
+          <span class="px-4 py-2 rounded-full bg-white/10">{{ videoMeta.quality }}</span>
+          <span class="px-4 py-2 rounded-full bg-white/10">{{ formatSize(viewer.file.size) }}</span>
+          <span class="px-4 py-2 rounded-full bg-white/10">{{ viewer.file.type }}</span>
+        </div>
+        <!-- Audio -->
+        <div v-else-if="viewer.file?.kind === 'audio'" class="max-w-2xl mx-auto py-16 text-center">
+          <div class="w-28 h-28 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-7"><i data-lucide="music-2" class="w-12 h-12"></i></div>
+          <audio :src="viewer.file.url" controls class="audio"></audio>
+        </div>
+        <!-- PDF -->
+        <iframe v-else-if="viewer.file?.kind === 'pdf'" :src="viewer.file.url" class="w-full h-[78vh] rounded-[30px] bg-white"></iframe>
+        <!-- Text -->
+        <pre v-else-if="viewer.file?.kind === 'text'" class="w-full bg-black rounded-[30px] p-6 overflow-auto whitespace-pre-wrap ltr text-sm leading-7">{{ viewer.text }}</pre>
+        <!-- Other -->
+        <div v-else class="text-center py-16">
+          <div class="w-24 h-24 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-6"><i data-lucide="file-question" class="w-11 h-11"></i></div>
+          <h3 class="text-xl font-bold">پیش‌نمایش مستقیم این فایل ممکن نیست</h3>
+          <p class="text-white/50 text-sm mt-3">{{ viewer.file.type || 'نوع نامشخص' }} • {{ formatSize(viewer.file.size) }}</p>
+          <button @click="downloadFile(viewer.file)" class="mt-7 px-7 py-3.5 rounded-full bg-white text-black font-bold">دانلود فایل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </transition>
+
+  <!-- Confirm Dialog -->
+  <transition name="fade">
+  <div v-if="confirm.show" class="fixed inset-0 z-[90] flex items-center justify-center p-5 bg-black/60 backdrop-blur-sm">
+    <div class="glass w-full max-w-sm rounded-[30px] p-6 text-center shadow-2xl modal">
+      <div class="w-16 h-16 mx-auto rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mb-4"><i data-lucide="trash-2" class="w-7 h-7"></i></div>
+      <h3 class="text-xl font-black mb-2">حذف فایل</h3>
+      <p class="text-sm text-gray-500 mb-6">{{ confirm.message }}</p>
+      <div class="flex gap-3">
+        <button @click="confirm.action();confirm.show=false" class="flex-1 py-3 rounded-full bg-red-500 text-white font-bold">حذف</button>
+        <button @click="confirm.show=false" class="flex-1 py-3 rounded-full bg-black/5 dark:bg-white/10">انصراف</button>
+      </div>
+    </div>
+  </div>
+  </transition>
+
+  <!-- Toast -->
+  <transition name="fade">
+  <div v-if="toast.show" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-black text-white dark:bg-white dark:text-black px-6 py-3.5 rounded-full shadow-2xl text-sm">{{ toast.message }}</div>
+  </transition>
+</div>
 
 <script>
-const PASS="aGo=",FN="aG9zc2Vpbg==",LN="amFtYWxp",DB="ArchiveDB",STORE="files",$=x=>document.getElementById(x),esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));let db,files=[];
-const PRIVATE_LINKS=[["Google","https://www.google.com/"],["YouTube","https://www.youtube.com/"],["GitHub","https://github.com/"]];
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("keydown",e=>{let k=e.key.toUpperCase();if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&["I","J","C"].includes(k))||(e.ctrlKey&&k==="U"))e.preventDefault();if(e.key==="Escape"){hide("login");hide("forgot");hide("recovery");closeViewer()}});
-function show(x){$(x).classList.remove("hidden");$(x).classList.add("flex")}
-function hide(x){$(x).classList.add("hidden");$(x).classList.remove("flex")}
-function theme(){document.documentElement.classList.toggle("dark");localStorage.theme=document.documentElement.classList.contains("dark")?"dark":"light";lucide.createIcons()}
-function openLogin(){show("login");setTimeout(()=>$("pass").focus(),100)}
-function openForgot(){hide("login");show("forgot");setTimeout(()=>$("fname").focus(),100)}
-function enter(){let p=$("pass").value;if(!p)return $("err").textContent="رمز عبور را وارد کنید.";if(btoa(p)!==PASS)return $("err").textContent="رمز عبور اشتباه است.";hide("login");$("homePage").classList.add("hidden");$("header").classList.add("hidden");$("app").classList.remove("hidden");load();scrollTo(0,0)}
-function logout(){files.forEach(x=>x.url&&URL.revokeObjectURL(x.url));files=[];$("app").classList.add("hidden");$("homePage").classList.remove("hidden");$("header").classList.remove("hidden");$("pass").value=""}
-function home(){!$("app").classList.contains("hidden")?logout():scrollTo({top:0,behavior:"smooth"})}
-function recover(){let a=$("fname").value.trim().toLowerCase(),b=$("lname").value.trim().toLowerCase();if(btoa(unescape(encodeURIComponent(a)))!==FN||btoa(unescape(encodeURIComponent(b)))!==LN)return $("ferr").textContent="نام یا نام خانوادگی صحیح نیست.";hide("forgot");$("recovered").textContent=atob(PASS);show("recovery")}
-function initDB(){return new Promise((r,j)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=e=>{let d=e.target.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id",autoIncrement:true})};q.onsuccess=e=>{db=e.target.result;r()};q.onerror=()=>j(q.error)})}
-function getAll(){return new Promise((r,j)=>{let q=db.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})}
-function put(x){return new Promise((r,j)=>{let q=db.transaction(STORE,"readwrite").objectStore(STORE).add(x);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})}
-function remove(id){return new Promise((r,j)=>{let q=db.transaction(STORE,"readwrite").objectStore(STORE).delete(id);q.onsuccess=r;q.onerror=()=>j(q.error)})}
-function kind(f){if(f.type.startsWith("video/"))return"video";if(f.type.startsWith("image/"))return"image";if(f.type.startsWith("audio/"))return"audio";if(f.type==="application/pdf")return"pdf";if(f.type.startsWith("text/")||/\.(txt|js|css|html?|json|xml|py|java|cpp|c|php|md|jsx|ts|tsx|sql|sh)$/i.test(f.name))return"text";return"other"}
-function ico(t){return{video:"film",image:"image",audio:"music-2",pdf:"file-text",text:"code-2",other:"file"}[t]||"file"}
-function sz(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":n<1073741824?(n/1048576).toFixed(1)+" MB":(n/1073741824).toFixed(2)+" GB"}
-function qualityName(w,h){if(h>=2160)return"4K";if(h>=1440)return"2K";if(h>=1080)return"1080p";if(h>=720)return"720p";if(h>=480)return"480p";if(h>=360)return"360p";return h+"p"}
-function imageQuality(w,h){return qualityName(w,h)}
-function renderLinks(){$("privateLinks").innerHTML=PRIVATE_LINKS.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer" class="glass rounded-full p-4 flex items-center gap-3 card"><span class="w-11 h-11 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"><i data-lucide="link" class="w-4"></i></span><span class="font-bold truncate">${esc(x[0])}</span><i data-lucide="external-link" class="mr-auto w-4 opacity-40"></i></a>`).join("");lucide.createIcons()}
-async function load(){files=await getAll();files.forEach(x=>x.url=URL.createObjectURL(x.blob));render();renderLinks()}
-function render(){let q=$("search").value.toLowerCase(),f=$("filter").value,a=files.filter(x=>(!q||x.name.toLowerCase().includes(q))&&(f==="all"||x.kind===f)).sort((a,b)=>b.date-a.date);$("count").textContent=a.length+" فایل";$("files").innerHTML=a.length?a.map(x=>`<div class="glass rounded-[34px] p-4 card"><div class="thumb preview h-44 rounded-[30px] flex items-center justify-center overflow-hidden">${x.kind==="image"?`<img src="${x.url}" alt="" onload="getImageInfo(this,${x.id})">`:x.kind==="video"?`<video src="${x.url}" preload="metadata" muted></video>`:x.kind==="audio"?`<div class="text-center text-white"><i data-lucide="music-2" class="w-12 h-12 mx-auto mb-2"></i><span class="text-xs opacity-60">فایل صوتی</span></div>`:`<div class="text-center text-white"><i data-lucide="${ico(x.kind)}" class="w-12 h-12 mx-auto mb-2"></i><span class="text-xs opacity-60">${esc(x.type||"فایل")}</span></div>`}</div><div class="font-bold truncate mt-4">${esc(x.name)}</div><div class="meta text-xs text-gray-500 mt-2 mb-4">${sz(x.size)} • ${esc(x.type||"نوع نامشخص")}</div><div class="flex gap-2"><button onclick="view(${x.id})" class="flex-1 py-3.5 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold">مشاهده</button><button onclick="download(${x.id})" class="w-12 h-12 shrink-0 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"><i data-lucide="download"></i></button><button onclick="delFile(${x.id})" class="w-12 h-12 shrink-0 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center"><i data-lucide="trash-2"></i></button></div></div>`).join(""):`<div class="col-span-full text-center py-24 text-gray-500"><i data-lucide="folder-open" class="w-12 h-12 mx-auto mb-4 opacity-50"></i><p>فایلی پیدا نشد.</p></div>`;lucide.createIcons()}
-function getImageInfo(img,id){let x=files.find(v=>v.id===id);if(!x)return;let w=img.naturalWidth,h=img.naturalHeight,m=img.closest(".card").querySelector(".meta");m.innerHTML=`${sz(x.size)} • ${w}×${h} • ${imageQuality(w,h)}`}
-async function uploadFiles(e){let a=[...e.target.files];if(!a.length)return;$("uploadStatus").textContent="در حال ذخیره فایل‌ها...";try{for(let f of a)await put({name:f.name,type:f.type,size:f.size,kind:kind(f),blob:f,date:Date.now()});$("uploadStatus").textContent="✓ فایل‌ها ذخیره شدند";e.target.value="";await load();setTimeout(()=>$("uploadStatus").textContent="",2500)}catch{$("uploadStatus").textContent="خطا در ذخیره فایل"}}
-async function delFile(id){if(!confirm("این فایل حذف شود؟"))return;await remove(id);await load();toast("فایل حذف شد")}
-function view(id){let x=files.find(v=>v.id===id);if(!x)return;$("viewName").textContent=x.name;$("viewMeta").textContent=sz(x.size)+" • "+(x.type||"نوع نامشخص");if(x.kind==="video")videoView(x);else if(x.kind==="image"){let im=new Image;im.onload=()=>{$("viewMeta").textContent=`${sz(x.size)} • ${im.naturalWidth}×${im.naturalHeight} • ${imageQuality(im.naturalWidth,im.naturalHeight)}`};im.src=x.url;$("viewBody").innerHTML=`<div class="flex justify-center"><img src="${x.url}" class="max-w-full max-h-[78vh] object-contain rounded-[30px]" alt=""></div>`}else if(x.kind==="audio")$("viewBody").innerHTML=`<div class="max-w-2xl mx-auto py-16 text-center"><div class="w-28 h-28 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-7"><i data-lucide="music-2" class="w-12 h-12"></i></div><audio src="${x.url}" controls class="audio"></audio></div>`;else if(x.kind==="pdf")$("viewBody").innerHTML=`<iframe src="${x.url}" class="w-full h-[78vh] rounded-[30px] bg-white"></iframe>`;else if(x.kind==="text")textView(x);else $("viewBody").innerHTML=`<div class="text-center py-16"><div class="w-24 h-24 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-6"><i data-lucide="file-question" class="w-11 h-11"></i></div><h3 class="text-xl font-bold">پیش‌نمایش مستقیم این فایل ممکن نیست</h3><p class="text-white/50 text-sm mt-3">${esc(x.type||"نوع نامشخص")} • ${sz(x.size)}</p><button onclick="download(${id})" class="mt-7 px-7 py-3.5 rounded-full bg-white text-black font-bold">دانلود فایل</button></div>`;show("viewer");lucide.createIcons()}
-function videoView(x){$("viewBody").innerHTML=`<div class="w-full flex justify-center items-center" style="direction:ltr"><video id="nativeVideo" src="${x.url}" controls playsinline preload="metadata" class="native-video"></video></div><div id="videoInfo" class="flex flex-wrap justify-center gap-2 mt-4 text-xs text-white/60"></div>`;let v=$("nativeVideo");v.addEventListener("loadedmetadata",()=>{let w=v.videoWidth,h=v.videoHeight,q=qualityName(w,h);$("videoInfo").innerHTML=`<span class="px-4 py-2 rounded-full bg-white/10">${w}×${h}</span><span class="px-4 py-2 rounded-full bg-white/10">${q}</span><span class="px-4 py-2 rounded-full bg-white/10">${sz(x.size)}</span><span class="px-4 py-2 rounded-full bg-white/10">${esc(x.type||"video")}</span>`});v.addEventListener("dblclick",()=>{if(document.fullscreenElement)document.exitFullscreen();else if(v.requestFullscreen)v.requestFullscreen()})}
-function textView(x){$("viewBody").innerHTML=`<pre id="txt" class="w-full bg-black rounded-[30px] p-6 overflow-auto whitespace-pre-wrap ltr text-sm leading-7"></pre>`;let r=new FileReader;r.onload=()=>$("txt").textContent=r.result;r.readAsText(x.blob)}
-function closeViewer(){hide("viewer");$("viewBody").innerHTML=""}
-function download(id){let x=files.find(v=>v.id===id);if(!x)return;let a=document.createElement("a");a.href=x.url;a.download=x.name;a.click()}
-function toast(x){$("toast").textContent=x;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),1800)}
-$("upload").addEventListener("change",uploadFiles);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);$("pass").addEventListener("keydown",e=>e.key==="Enter"&&enter());if(localStorage.theme==="dark")document.documentElement.classList.add("dark");initDB().then(()=>lucide.createIcons());
-</script></body></html>
+const { createApp } = Vue;
+createApp({
+  data() {
+    return {
+      PASS: "aGo=",
+      FN: "aG9zc2Vpbg==",
+      LN: "amFtYWxp",
+      DB: "ArchiveDB",
+      STORE: "files",
+      db: null,
+      files: [],
+      isApp: false,
+      showLogin: false,
+      showForgot: false,
+      showRecovery: false,
+      password: "",
+      loginError: "",
+      fname: "",
+      lname: "",
+      forgotError: "",
+      recoveredPassword: "",
+      searchQuery: "",
+      filterType: "all",
+      sortBy: "date",
+      uploadStatus: "",
+      viewer: { show: false, file: null, text: "", imageMeta: "" },
+      videoMeta: { width: 0, height: 0, quality: "" },
+      confirm: { show: false, message: "", action: null },
+      toast: { show: false, message: "" },
+      privateLinks: [
+        ["Google", "https://www.google.com/"],
+        ["YouTube", "https://www.youtube.com/"],
+        ["GitHub", "https://github.com/"]
+      ]
+    };
+  },
+  computed: {
+    filteredFiles() {
+      let q = this.searchQuery.toLowerCase();
+      let f = this.filterType;
+      let list = this.files.filter(x => (!q || x.name.toLowerCase().includes(q)) && (f === "all" || x.kind === f));
+      if (this.sortBy === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+      else if (this.sortBy === "size") list.sort((a, b) => b.size - a.size);
+      else list.sort((a, b) => b.date - a.date);
+      return list;
+    },
+    totalSizeText() {
+      let total = this.files.reduce((s, f) => s + f.size, 0);
+      return this.formatSize(total);
+    }
+  },
+  methods: {
+    toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      localStorage.theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+      this.$nextTick(() => lucide.createIcons());
+    },
+    openLogin() { this.showLogin = true; this.loginError = ""; this.$nextTick(() => document.querySelector('#app input[type="password"]')?.focus()); },
+    home() { if (this.isApp) this.logout(); else window.scrollTo({ top: 0, behavior: "smooth" }); },
+    enter() {
+      if (!this.password) { this.loginError = "رمز عبور را وارد کنید."; return; }
+      if (btoa(this.password) !== this.PASS) { this.loginError = "رمز عبور اشتباه است."; return; }
+      this.showLogin = false;
+      this.password = "";
+      this.isApp = true;
+      this.loadFiles();
+      window.scrollTo(0, 0);
+    },
+    logout() {
+      this.files.forEach(x => x.url && URL.revokeObjectURL(x.url));
+      this.files = [];
+      this.isApp = false;
+      this.searchQuery = "";
+      this.filterType = "all";
+    },
+    recover() {
+      let a = this.fname.trim().toLowerCase(), b = this.lname.trim().toLowerCase();
+      if (btoa(unescape(encodeURIComponent(a))) !== this.FN || btoa(unescape(encodeURIComponent(b))) !== this.LN) {
+        this.forgotError = "نام یا نام خانوادگی صحیح نیست.";
+        return;
+      }
+      this.recoveredPassword = atob(this.PASS);
+      this.showForgot = false;
+      this.showRecovery = true;
+      this.forgotError = "";
+    },
+    async initDB() {
+      return new Promise((resolve, reject) => {
+        let q = indexedDB.open(this.DB, 1);
+        q.onupgradeneeded = e => {
+          let d = e.target.result;
+          if (!d.objectStoreNames.contains(this.STORE)) d.createObjectStore(this.STORE, { keyPath: "id", autoIncrement: true });
+        };
+        q.onsuccess = e => { this.db = e.target.result; resolve(); };
+        q.onerror = () => reject(q.error);
+      });
+    },
+    async getAll() {
+      return new Promise((resolve, reject) => {
+        let q = this.db.transaction(this.STORE).objectStore(this.STORE).getAll();
+        q.onsuccess = () => resolve(q.result);
+        q.onerror = () => reject(q.error);
+      });
+    },
+    async put(record) {
+      return new Promise((resolve, reject) => {
+        let q = this.db.transaction(this.STORE, "readwrite").objectStore(this.STORE).add(record);
+        q.onsuccess = () => resolve(q.result);
+        q.onerror = () => reject(q.error);
+      });
+    },
+    async removeFile(id) {
+      return new Promise((resolve, reject) => {
+        let q = this.db.transaction(this.STORE, "readwrite").objectStore(this.STORE).delete(id);
+        q.onsuccess = resolve;
+        q.onerror = () => reject(q.error);
+      });
+    },
+    async loadFiles() {
+      this.files = await this.getAll();
+      this.files.forEach(x => x.url = URL.createObjectURL(x.blob));
+      this.$nextTick(() => lucide.createIcons());
+    },
+    getFileKind(file) {
+      if (file.type.startsWith("video/")) return "video";
+      if (file.type.startsWith("image/")) return "image";
+      if (file.type.startsWith("audio/")) return "audio";
+      if (file.type === "application/pdf") return "pdf";
+      if (file.type.startsWith("text/") || /\.(txt|js|css|html?|json|xml|py|java|cpp|c|php|md|jsx|ts|tsx|sql|sh)$/i.test(file.name)) return "text";
+      return "other";
+    },
+    getFileIcon(kind) {
+      return { video: "film", image: "image", audio: "music-2", pdf: "file-text", text: "code-2", other: "file" }[kind] || "file";
+    },
+    formatSize(n) {
+      if (!n) return "0 B";
+      if (n < 1024) return n + " B";
+      if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+      if (n < 1073741824) return (n / 1048576).toFixed(1) + " MB";
+      return (n / 1073741824).toFixed(2) + " GB";
+    },
+    qualityName(w, h) {
+      if (h >= 2160) return "4K";
+      if (h >= 1440) return "2K";
+      if (h >= 1080) return "1080p";
+      if (h >= 720) return "720p";
+      if (h >= 480) return "480p";
+      if (h >= 360) return "360p";
+      return h + "p";
+    },
+    async uploadFiles(event) {
+      let files = [...event.target.files];
+      if (!files.length) return;
+      this.uploadStatus = "در حال ذخیره فایل‌ها...";
+      try {
+        for (let f of files) {
+          await this.put({
+            name: f.name,
+            type: f.type,
+            size: f.size,
+            kind: this.getFileKind(f),
+            blob: f,
+            date: Date.now()
+          });
+        }
+        this.uploadStatus = "✓ فایل‌ها ذخیره شدند";
+        event.target.value = "";
+        await this.loadFiles();
+        setTimeout(() => this.uploadStatus = "", 2500);
+      } catch {
+        this.uploadStatus = "خطا در ذخیره فایل";
+      }
+    },
+    async handleDrop(event) {
+      let files = [...event.dataTransfer.files];
+      if (!files.length) return;
+      this.uploadStatus = "در حال ذخیره فایل‌ها...";
+      try {
+        for (let f of files) {
+          await this.put({ name: f.name, type: f.type, size: f.size, kind: this.getFileKind(f), blob: f, date: Date.now() });
+        }
+        this.uploadStatus = "✓ فایل‌ها ذخیره شدند";
+        await this.loadFiles();
+        setTimeout(() => this.uploadStatus = "", 2500);
+      } catch {
+        this.uploadStatus = "خطا در ذخیره فایل";
+      }
+    },
+    async askDelete(file) {
+      this.confirm.message = `«${file.name}» حذف شود؟`;
+      this.confirm.action = async () => {
+        await this.removeFile(file.id);
+        if (file.url) URL.revokeObjectURL(file.url);
+        await this.loadFiles();
+        this.showToast("فایل حذف شد");
+      };
+      this.confirm.show = true;
+    },
+    viewFile(file) {
+      this.viewer.file = file;
+      this.viewer.text = "";
+      this.viewer.imageMeta = "";
+      this.viewer.show = true;
+      if (file.kind === "text") {
+        let r = new FileReader();
+        r.onload = () => { this.viewer.text = r.result; };
+        r.readAsText(file.blob);
+      }
+      this.$nextTick(() => lucide.createIcons());
+    },
+    closeViewer() {
+      this.viewer.show = false;
+      this.viewer.file = null;
+      this.viewer.text = "";
+      this.videoMeta = { width: 0, height: 0, quality: "" };
+    },
+    downloadFile(file) {
+      let a = document.createElement("a");
+      a.href = file.url;
+      a.download = file.name;
+      a.click();
+    },
+    getImageInfo(event, file) {
+      if (event.target.naturalWidth) {
+        file.width = event.target.naturalWidth;
+        file.height = event.target.naturalHeight;
+      }
+    },
+    onImageLoad(event) {
+      let img = event.target;
+      this.viewer.imageMeta = `${img.naturalWidth}×${img.naturalHeight} • ${this.qualityName(img.naturalWidth, img.naturalHeight)}`;
+    },
+    onVideoMeta(event) {
+      let v = event.target;
+      this.videoMeta.width = v.videoWidth;
+      this.videoMeta.height = v.videoHeight;
+      this.videoMeta.quality = this.qualityName(v.videoWidth, v.videoHeight);
+    },
+    toggleFullscreen(event) {
+      let v = event.target;
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (v.requestFullscreen) v.requestFullscreen();
+    },
+    showToast(message) {
+      this.toast.message = message;
+      this.toast.show = true;
+      setTimeout(() => this.toast.show = false, 1800);
+    }
+  },
+  async mounted() {
+    if (localStorage.theme === "dark") document.documentElement.classList.add("dark");
+    await this.initDB();
+    lucide.createIcons();
+    // Prevent context menu
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("keydown", e => {
+      let k = e.key.toUpperCase();
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(k)) || (e.ctrlKey && k === "U")) e.preventDefault();
+      if (e.key === "Escape") {
+        this.showLogin = false;
+        this.showForgot = false;
+        this.showRecovery = false;
+        this.closeViewer();
+      }
+    });
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
